@@ -27,7 +27,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
         LocalDate holidaysStart = lastSaturdayOfJune(LocalDate.now().getYear());
-        if (LocalDate.now().isAfter(holidaysStart)) {
+        if (LocalDate.now().isBefore(holidaysStart)) {
             holidaysStart = lastSaturdayOfJune(LocalDate.now().getYear()+1);
         }
 
@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
         EditText editText = findViewById(R.id.days_to_holidays);
         editText.setText(String.valueOf(days));
 
-        if (LocalDate.now().isBefore(firstSchoolDay(LocalDate.now().getYear()))){
+        if (LocalDate.now().isBefore(firstSchoolDay(LocalDate.now().getYear())) && LocalDate.now().isAfter(holidaysStart)){
             editText.setText("Wakacje trwaja");
         }
 
